@@ -64,6 +64,8 @@ spec:
           value: "{{ .Replicas }}"
         - name: service.port
           value: "{{ .Port }}"
+        - name: ingress.enabled
+          value: "{{ .Public }}"
         - name: resources.requests.cpu
           value: {{ .CPUYAML }}
         - name: resources.requests.memory
