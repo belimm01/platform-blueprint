@@ -56,6 +56,26 @@ func TestManifestsOmitClaimLabelBlockWhenNoLabels(t *testing.T) {
 	}
 }
 
+func TestManifestsEmitIngressToggleFromPublicFlag(t *testing.T) {
+	public := renderClaim("commerce", "catalog-api")
+	public.Public = true
+	withIngress, err := Manifests(public)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(withIngress), "- name: ingress.enabled\n          value: \"true\"") {
+		t.Fatalf("public claim did not enable the ingress parameter:\n%s", withIngress)
+	}
+
+	private, err := Manifests(renderClaim("commerce", "catalog-api"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(private), "- name: ingress.enabled\n          value: \"false\"") {
+		t.Fatalf("non-public claim did not disable the ingress parameter:\n%s", private)
+	}
+}
+
 func TestManifestsRequireTaggedImage(t *testing.T) {
 	c := renderClaim("commerce", "catalog-api")
 	c.Image = "ghcr.io/example/catalog"
