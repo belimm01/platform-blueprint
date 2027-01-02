@@ -57,6 +57,7 @@ examples/                 executable service claims
 
 ## Design decisions
 
+- [ServiceClaim contract reference](docs/service-claim.md)
 - [Architecture and control boundaries](docs/architecture.md)
 - [ADR 0001: GitOps mutation boundary](docs/adr/0001-gitops-boundary.md)
 - [Security model and trust boundaries](docs/security.md)
